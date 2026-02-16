@@ -52,12 +52,16 @@ app = FastAPI(
 )
 
 # Configure CORS
+allow_origins = [
+    "http://localhost:3000",  # Frontend development
+    "http://localhost:3001",  # Alternative frontend port
+]
+if settings.FRONTEND_URL:
+    allow_origins.append(settings.FRONTEND_URL)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",  # Frontend development
-        "http://localhost:3001",  # Alternative frontend port
-    ],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],
@@ -114,3 +118,4 @@ async def health():
 # Register routers
 from routes.tasks import router as tasks_router
 app.include_router(tasks_router)
+

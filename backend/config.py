@@ -12,6 +12,9 @@ class Settings(BaseSettings):
     BETTER_AUTH_SECRET: str
     BETTER_AUTH_URL: Optional[str] = None
 
+    # Frontend
+    FRONTEND_URL: Optional[str] = None
+
     # JWT Configuration
     JWT_ALGORITHM: str = "HS256"
 
@@ -22,3 +25,4 @@ class Settings(BaseSettings):
 
 # Global settings instance
 settings = Settings()
+

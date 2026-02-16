@@ -1,3 +1,12 @@
+---
+title: Phase Two Backend
+emoji: 🚀
+colorFrom: blue
+colorTo: green
+sdk: docker
+pinned: false
+---
+
 # Backend API
 
 FastAPI backend with JWT authentication and user isolation for task management.
@@ -38,18 +47,26 @@ python -m scripts.init_db
 
 Development mode:
 ```bash
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
+uvicorn main:app --reload --host 0.0.0.0 --port 8001
 ```
 
 Production mode:
 ```bash
-uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4
+uvicorn main:app --host 0.0.0.0 --port 8001 --workers 4
+```
+
+### Docker
+
+Build and run with Docker:
+```bash
+docker build -t todo-backend .
+docker run -p 8001:8001 --env-file .env todo-backend
 ```
 
 ### API Documentation
 
-- Swagger UI: http://localhost:8000/docs
-- OpenAPI Schema: http://localhost:8000/openapi.json
+- Swagger UI: http://localhost:8001/docs
+- OpenAPI Schema: http://localhost:8001/openapi.json
 
 ### Testing
 
@@ -100,3 +117,32 @@ All endpoints require JWT authentication via `Authorization: Bearer <token>` hea
 - Input validation via Pydantic models
 
 For detailed setup instructions, see `/specs/002-backend-api/quickstart.md`
+
+## Security
+
+- All endpoints protected with JWT verification
+- User isolation enforced at database query level
+- No secrets in code (use .env file)
+- Input validation via Pydantic models
+
+For detailed setup instructions, see `/specs/002-backend-api/quickstart.md`
+
+## Security
+
+- All endpoints protected with JWT verification
+- User isolation enforced at database query level
+- No secrets in code (use .env file)
+- Input validation via Pydantic models
+
+For detailed setup instructions, see `/specs/002-backend-api/quickstart.md`
+
+## Security
+
+- All endpoints protected with JWT verification
+- User isolation enforced at database query level
+- No secrets in code (use .env file)
+- Input validation via Pydantic models
+
+For detailed setup instructions, see `/specs/002-backend-api/quickstart.md`
+
+

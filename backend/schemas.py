@@ -19,15 +19,16 @@ class TaskUpdate(BaseModel):
 class TaskResponse(BaseModel):
     """Schema for task responses"""
     id: UUID
-    user_id: str
+    user_id: str = Field(..., serialization_alias="userId")
     title: str
     description: Optional[str]
     completed: bool
-    created_at: datetime
-    updated_at: datetime
+    created_at: datetime = Field(..., serialization_alias="createdAt")
+    updated_at: datetime = Field(..., serialization_alias="updatedAt")
 
     class Config:
         from_attributes = True  # Enable ORM mode for SQLModel compatibility
+        populate_by_name = True  # Allow population by field name or alias
 
 
 class TaskListResponse(BaseModel):
